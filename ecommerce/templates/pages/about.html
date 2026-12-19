@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}About My Shop | My Shop{% endblock %}
+{% block content %}
+<div class="prose">
+<h1>About My Shop</h1>
+<p>My Shop is an online store for everyday things. Browse by category, save what you like to a wishlist, and order to your door anywhere we deliver in India.</p>
+<p>Reviews on our product pages come only from customers who have received that product.</p>
+<p>Questions or ideas? <a href="{% url 'shop:contact' %}">Send us a message</a>.</p>
+</div>
+{% endblock %}

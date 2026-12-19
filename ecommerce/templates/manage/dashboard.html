@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load shop_extras %}
+{% block title %}Manage shop | My Shop{% endblock %}
+{% block content %}
+{% include 'manage/nav.html' with here='home' %}
+<h1>Overview</h1>
+<dl class="stats">
+  <div><dt>Paid sales</dt><dd>{{ sales|inr }}</dd></div>
+  <div><dt><a href="{% url 'shop:manage_orders' %}?status=pending">Orders to ship</a></dt><dd>{{ to_ship }}</dd></div>
+  <div><dt><a href="{% url 'shop:manage_orders' %}?status=cancelled">Cancelled after payment</a></dt><dd>{{ refunds }}</dd></div>
+  <div><dt><a href="{% url 'shop:manage_messages' %}">Open messages</a></dt><dd>{{ unread }}</dd></div>
+</dl>
+<div class="two-col section">
+  <section>
+    <div class="page-head"><h2>Latest orders</h2><a href="{% url 'shop:manage_orders' %}">All orders</a></div>
+    {% if orders %}{% include 'includes/order_rows.html' with manage=True %}{% else %}<p class="muted lead">No orders yet.</p>{% endif %}
+  </section>
+  <section class="summary">
+    <h2>Low stock</h2>
+    {% if low_stock %}<dl>{% for p in low_stock %}<dt><a href="{% url 'shop:addstock' p.id %}">{{ p.name|capfirst }}</a></dt><dd>{{ p.stock }}</dd>{% endfor %}</dl>
+    {% else %}<p>Every product has more than 5 units.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

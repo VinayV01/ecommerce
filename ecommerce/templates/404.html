@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}We can’t find that page | My Shop{% endblock %}
+{% block content %}
+<h1>We can’t find that page</h1>
+<div class="empty"><p>The product or page may have been removed.</p><a class="btn" href="{% url 'shop:categories' %}">Go to the shop</a></div>
+{% endblock %}

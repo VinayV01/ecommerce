@@ -1,0 +1,58 @@
+{% url 'shop:all' as all_url %}{% url 'shop:contact' as contact_url %}{% url 'shop:manage' as manage_url %}
+<header class="site-header">
+  <div class="wrap bar">
+    <details class="pop burger">
+      <summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="lines-icon" d="M4 7h16M4 12h16M4 17h10"/><path class="close-icon" d="m6 6 12 12M18 6 6 18"/></svg></summary>
+      <nav class="panel" aria-label="Menu">
+        <a href="{{ all_url }}">All products</a>
+        {% for i in links %}<a href="{% url 'shop:products' i.id %}"><img src="{{ i.image.url }}" alt="">{{ i.name }}</a>{% endfor %}
+        <a href="{{ contact_url }}">Contact</a>
+        {% if not user.is_authenticated %}<a href="{% url 'shop:register' %}">Create an account</a>{% endif %}
+      </nav>
+    </details>
+    <a class="brand" href="{% url 'shop:categories' %}">My Shop</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="{{ all_url }}"{% if request.path == all_url %} aria-current="page"{% endif %}>All products</a>
+      {% if links %}
+      <details class="pop">
+        <summary{% if cat or pro.category_id %} class="current"{% endif %}>Categories <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></summary>
+        <div class="panel mega">
+          {% for i in links %}<a href="{% url 'shop:products' i.id %}"{% if i.id == cat.id or i.id == pro.category_id %} aria-current="true"{% endif %}><img src="{{ i.image.url }}" alt="">{{ i.name }}</a>{% endfor %}
+        </div>
+      </details>
+      {% endif %}
+      <a href="{{ contact_url }}"{% if request.path == contact_url %} aria-current="page"{% endif %}>Contact</a>
+    </nav>
+    <form class="search" action="{% url 'search:search' %}" role="search">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg>
+      <label class="sr-only" for="site-search">Search products</label>
+      <input id="site-search" type="search" name="q" value="{{ query|default:'' }}" placeholder="Search products" enterkeyhint="search">
+      <button>Search</button>
+    </form>
+    <div class="actions">
+      {% if user.is_authenticated %}
+        {% if user.is_superuser %}
+        <a class="cart-btn" href="{{ manage_url }}">Manage<span class="cart-word">shop</span></a>
+        {% else %}
+        <a class="icon-btn" href="{% url 'shop:wishlist' %}" aria-label="Wishlist, {{ wish_ids|length }} item{{ wish_ids|length|pluralize }}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4 12.6A5 5 0 0 1 11 5.4l1 1 1-1a5 5 0 0 1 7 7.2z"/></svg>{% if wish_ids %}<span class="badge">{{ wish_ids|length }}</span>{% endif %}</a>
+        <a class="cart-btn" href="{% url 'cart:cartview' %}" aria-label="Cart, {{ count }} item{{ count|pluralize }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"/></svg>
+          <span class="cart-word">Cart</span><span>{{ count }}</span></a>
+        {% endif %}
+        <details class="pop account">
+          <summary aria-label="Account menu"><span class="avatar">{{ user.first_name|default:user.username|first|upper }}</span></summary>
+          <div class="panel">
+            <p>{{ user.get_full_name|default:user.username }}</p>
+            <a href="{% url 'shop:account' %}">Your account</a>
+            {% if not user.is_superuser %}<a href="{% url 'cart:orderview' %}">Your orders</a>{% endif %}
+            <form method="post" action="{% url 'shop:logout' %}">{% csrf_token %}<button>Log out</button></form>
+          </div>
+        </details>
+      {% else %}
+        <a class="text-btn" href="{% url 'shop:login' %}">Log in</a>
+        <a class="cart-btn register" href="{% url 'shop:register' %}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</header>

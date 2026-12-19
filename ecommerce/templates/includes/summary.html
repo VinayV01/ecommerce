@@ -1,0 +1,4 @@
+{% load shop_extras %}<dl>
+  {% for i in lines %}<dt>{{ i.product.name|capfirst }} × {{ i.quantity }}</dt><dd>{% if i.subtotal is not None %}{{ i.subtotal|inr }}{% endif %}</dd>{% endfor %}
+  {% if total is not None %}<dt class="total">Total</dt><dd class="total">{{ total|inr }}</dd>{% endif %}
+</dl>

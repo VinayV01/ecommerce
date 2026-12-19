@@ -1,0 +1,8 @@
+<nav class="manage-nav" aria-label="Manage shop">
+  <a href="{% url 'shop:manage' %}"{% if here == 'home' %} aria-current="page"{% endif %}>Overview</a>
+  <a href="{% url 'shop:manage_orders' %}"{% if here == 'orders' %} aria-current="page"{% endif %}>Orders</a>
+  <a href="{% url 'shop:manage_products' %}"{% if here == 'products' %} aria-current="page"{% endif %}>Products</a>
+  <a href="{% url 'shop:manage_categories' %}"{% if here == 'categories' %} aria-current="page"{% endif %}>Categories</a>
+  <a href="{% url 'shop:manage_messages' %}"{% if here == 'messages' %} aria-current="page"{% endif %}>Messages</a>
+  <a href="{% url 'admin:index' %}">Django admin</a>
+</nav>

@@ -1,34 +1,17 @@
 {% extends 'base.html' %}
-{% load static %}
+{% block title %}Delivery details | My Shop{% endblock %}
 {% block content %}
-
-<div class="container mt-3 text-light">
-<h2 class="text-center">Billing Details</h2>
-
-    <form method="POST">
-
-  {% csrf_token %}
-
-<div class="mb-3">
-  <label class="form-label">Address</label>
-  <textarea name="a" class="form-control">Write address here</textarea>
+<h1>Delivery details</h1>
+<div class="two-col">
+  <form class="form" method="post">
+    {% csrf_token %}
+    {% include 'includes/fields.html' %}
+    <button class="btn">Place order</button>
+  </form>
+  <aside class="summary">
+    <h2>Your order</h2>
+    {% include 'includes/summary.html' with lines=cart %}
+    <a href="{% url 'cart:cartview' %}">Edit cart</a>
+  </aside>
 </div>
-
-    <div class="mb-3">
-  <label class="form-label">Phone</label>
-  <input type="number" class="form-control" name="p" placeholder="enter phonenumber">
-</div>
-
-      <div class="mb-3">
-  <label class="form-label">Pin</label>
-  <input type="number" class="form-control" name="n" placeholder="enter pinnumber">
-</div>
-
-
- <div class="mb-3">
-  <input type="submit" class="btn btn-dark">
-</div>
-</div>
-
-
 {% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load shop_extras %}
+{% block title %}Order {{ order.id }} | My Shop{% endblock %}
+{% block content %}
+{% block nav %}{% endblock %}
+<div class="page-head">
+  <h1>Order from {{ order.date|date:"j M Y" }}</h1>
+  <p class="muted">Order number: {{ order.id }}</p>
+</div>
+{% if order.status == 'cancelled' %}
+<p class="note lead">This order was cancelled.{% if order.refund_due %} {% block refund %}{% endblock %}{% endif %}</p>
+{% else %}
+<ol class="steps">
+  <li class="done">Order placed</li>
+  <li{% if order.status == 'shipped' or order.status == 'delivered' %} class="done"{% endif %}>Shipped</li>
+  <li{% if order.status == 'delivered' %} class="done"{% endif %}>Delivered</li>
+</ol>
+{% endif %}
+<div class="two-col">
+  <div>
+    <ul class="lines">
+      {% for i in order.lines %}
+      <li class="line"><img src="{{ i.product.image.url }}" alt="">
+        <div><a class="line-name" href="{% url 'shop:detail' i.product.id %}">{{ i.product.name|capfirst }}</a>
+          <p class="muted">Quantity: {{ i.no_of_items }}</p>
+          {% if not manage and order.status == 'delivered' %}<a href="{% url 'shop:detail' i.product.id %}#reviews">Write a review</a>{% endif %}</div>
+        {% if i.subtotal is not None %}<p class="line-total">{{ i.subtotal|inr }}</p>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <aside class="summary">
+    {% if order.total is not None %}<dl><dt class="total">Total</dt><dd class="total">{{ order.total|inr }}</dd></dl>{% endif %}
+    <div><h3>Payment</h3><p>{% if order.cod %}Cash on delivery{% else %}Paid online{% endif %}{% if order.cod and order.paid %}, received{% endif %}</p></div>
+    <div><h3>Deliver to</h3><p>{% if manage %}{{ order.user.get_full_name|default:order.user.username }}<br>{% endif %}{{ order.address|linebreaksbr }}<br>{{ order.pin }}<br>{{ order.phone }}</p></div>
+    {% block actions %}{% endblock %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,45 +1,23 @@
 {% extends 'base.html' %}
-
-
 {% block content %}
-
-<div class="container-fluid">
-    <img src="{{cat.image.url}}" height="300px" width="100%">
-
+<div class="page-head">
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ page.paginator.count }} product{{ page.paginator.count|pluralize }}</p>
 </div>
-
-<div class="container w-50 mx-auto mt-5">
-    <h1 class="text-center" style="font-size:40px;">Our Products</h1>
-</div>
-  <div class="container">
-                <div class="row karl-new-arrivals">
-
-                    {% for i in pro %}
-
-                    <!-- Single gallery Item Start -->
-                    <div class="col-12 col-sm-6 col-md-4 single_gallery_item women wow fadeInUpBig" data-wow-delay="0.2s">
-                        <!-- Product Image -->
-                        <div class="product-img">
-                            <img src="{{i.image.url}}" alt="Product Image" style="width: 100%; height: 300px;">
-
-                            <div class="product-quicview">
-                                <a href="#" data-toggle="modal" data-target="#quickview"><i class="ti-plus"></i></a>
-                            </div>
-                        </div>
-                        <!-- Product Description -->
-                        <div class="product-description">
-                            <h3 class="product-price">{{i.name}}</h3>
-                            <h4 class="product-price">₹ {{i.price}}</h4>
-                            <p class="available">Available: <span class="text-muted">In Stock</span></p>
-<!--                        <p>{{i.price}}</p>-->
-                            <!-- Add to Cart -->
-                            <a href="{% url 'shop:detail' i.id %}" class="add-to-cart-btn">Details</a>
-                        </div>
-                    </div>
-
-                    {% endfor %}
-
-                </div>
-  </div>
-
+<form class="filters">
+  {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+  <label>Sort by <select name="sort">{% for key, label in sorts %}<option value="{{ key }}"{% if key == sort %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>Min price (₹) <input type="text" inputmode="numeric" name="min" value="{{ min|default_if_none:'' }}"></label>
+  <label>Max price (₹) <input type="text" inputmode="numeric" name="max" value="{{ max|default_if_none:'' }}"></label>
+  <label class="check"><input type="checkbox" name="stock" value="1"{% if in_stock %} checked{% endif %}> In stock only</label>
+  <button class="btn quiet small">Apply</button>
+  {% if filtered %}<a class="btn quiet small" href="{{ request.path }}{% if query %}?q={{ query|urlencode }}{% endif %}">Clear filters</a>{% endif %}
+</form>
+{% if page %}
+<div class="grid">{% for i in page %}{% include 'includes/product_card.html' %}{% endfor %}</div>
+{% include 'includes/pages.html' %}
+{% else %}
+<div class="empty"><p>{% if filtered %}No products match these filters.{% elif query %}No products match. Try a shorter word.{% else %}Nothing here yet.{% endif %}</p>
+  <a class="btn" href="{% url 'shop:all' %}">See all products</a></div>
+{% endif %}
 {% endblock %}

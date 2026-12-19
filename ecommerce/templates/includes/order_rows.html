@@ -1,0 +1,12 @@
+{% load shop_extras %}<div class="orders">
+{% for o in orders %}
+<article class="order">
+  <div class="thumbs">{% for i in o.lines|slice:":3" %}<img src="{{ i.product.image.url }}" alt="">{% endfor %}</div>
+  <div>
+    <a class="line-name" href="{% if manage %}{% url 'shop:manage_order' o.id %}{% else %}{% url 'cart:order' o.id %}{% endif %}">{% for i in o.lines %}{{ i.product.name|capfirst }}{% if not forloop.last %}, {% endif %}{% endfor %}</a>
+    <p class="muted">{{ o.date|date:"j M Y" }}{% if manage %}, {{ o.user.get_full_name|default:o.user.username }}{% endif %}{% if o.total is not None %}, {{ o.total|inr }}{% endif %}{% if o.cod and not o.paid %}, cash on delivery{% endif %}</p>
+  </div>
+  <span class="status {{ o.status }}">{{ o.status_label }}</span>
+</article>
+{% endfor %}
+</div>

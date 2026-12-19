@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}This page is for shop admins | My Shop{% endblock %}
+{% block content %}
+<h1>This page is for shop admins</h1>
+<div class="empty"><p>Log in with an admin account to manage the shop.</p><a class="btn" href="{% url 'shop:categories' %}">Go to the shop</a></div>
+{% endblock %}

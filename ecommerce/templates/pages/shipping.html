@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Shipping and returns | My Shop{% endblock %}
+{% block content %}
+<div class="prose">
+<h1>Shipping and returns</h1>
+<h2>Shipping</h2><p>We deliver to the address you give at checkout. You can follow each order from <a href="{% url 'cart:orderview' %}">Your orders</a>.</p>
+<h2>Cancelling</h2><p>You can cancel an order yourself until it is shipped. If you paid online, the shop will refund the payment.</p>
+<h2>Returns</h2><p>If something is wrong with an item, <a href="{% url 'shop:contact' %}">contact us</a> with your order number and a description of the problem.</p>
+</div>
+{% endblock %}

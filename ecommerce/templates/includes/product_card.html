@@ -1,0 +1,8 @@
+{% load shop_extras %}<article class="card">
+  <div class="card-img"><img src="{{ i.image.url }}" alt="" loading="lazy"></div>
+  {% include 'includes/wish.html' %}
+  <h3><a href="{% url 'shop:detail' i.id %}">{{ i.name|capfirst }}</a></h3>
+  <p class="price">{{ i.price|inr }}</p>
+  {% include 'includes/rating.html' with rating=i.rating count=i.rating_count %}
+  {% if not i.in_stock %}<p class="stock out">Out of stock</p>{% endif %}
+</article>

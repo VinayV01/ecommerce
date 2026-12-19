@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-page">
+  <h1>{{ title }}</h1>
+  {% if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+  <form class="form" method="post"{% if upload %} enctype="multipart/form-data"{% endif %}>
+    {% csrf_token %}
+    {% include 'includes/fields.html' %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="btn wide">{{ button }}</button>
+    {% if cancel %}<a class="btn quiet wide" href="{{ cancel }}">Cancel</a>{% endif %}
+  </form>
+  {% block foot %}{% endblock %}
+</div>
+{% endblock %}

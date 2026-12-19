@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Frequently asked questions | My Shop{% endblock %}
+{% block content %}
+<div class="prose">
+<h1>Frequently asked questions</h1>
+<h2>Do I need an account to buy?</h2><p>Yes. It lets you follow your orders and saves your address for next time. <a href="{% url 'shop:register' %}">Create an account</a>.</p>
+<h2>How can I pay?</h2><p>The payment options open to you are shown at checkout. Online payments are handled by Razorpay, and we never see your card or bank details.</p>
+<h2>Where is my order?</h2><p>Open <a href="{% url 'cart:orderview' %}">Your orders</a> to see whether it is being prepared, shipped or delivered.</p>
+<h2>Can I cancel an order?</h2><p>Yes, until it is shipped. Open the order and choose “Cancel order”.</p>
+<h2>I forgot my password. What now?</h2><p><a href="{% url 'shop:password_reset' %}">Ask for a reset link</a> and we will email it to you.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'order_base.html' %}
+{% block nav %}<p class="crumbs"><a href="{% url 'cart:orderview' %}">Your orders</a></p>{% endblock %}
+{% block refund %}You paid online, so the shop will refund you. <a href="{% url 'shop:contact' %}">Contact us</a> if you have questions.{% endblock %}
+{% block actions %}
+{% if order.can_cancel %}
+<form method="post" action="{% url 'cart:cancel' order.id %}" data-confirm="Cancel this order?">{% csrf_token %}<button class="btn quiet wide">Cancel order</button></form>
+{% endif %}
+{% endblock %}

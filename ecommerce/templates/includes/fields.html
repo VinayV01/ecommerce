@@ -1,0 +1,14 @@
+{% for e in form.non_field_errors %}<p class="form-error" role="alert">{{ e }}</p>{% endfor %}
+{% for f in form.hidden_fields %}{{ f }}{% endfor %}
+{% for f in form.visible_fields %}
+<{% if f.use_fieldset %}fieldset{% else %}div{% endif %} class="field">
+  {% if f.widget_type == 'checkbox' %}
+  <label class="field-check" for="{{ f.id_for_label }}">{{ f }} {{ f.label }}</label>
+  {% else %}
+  {% if f.use_fieldset %}<legend>{{ f.label }}</legend>{% else %}<label for="{{ f.id_for_label }}">{{ f.label }}{% if not f.field.required %} <span class="muted">(optional)</span>{% endif %}</label>{% endif %}
+  {{ f }}
+  {% endif %}
+  {% if f.help_text %}<div class="help" id="{{ f.auto_id }}_helptext">{{ f.help_text|safe }}</div>{% endif %}
+  {% if f.errors %}<div class="errors" id="{{ f.auto_id }}_error">{% for e in f.errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+</{% if f.use_fieldset %}fieldset{% else %}div{% endif %}>
+{% endfor %}

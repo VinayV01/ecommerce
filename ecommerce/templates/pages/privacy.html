@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Privacy | My Shop{% endblock %}
+{% block content %}
+<div class="prose">
+<h1>Privacy</h1>
+<h2>What we store</h2><ul><li>Your name, username, email address and an encrypted form of your password.</li><li>Your delivery address, PIN code and mobile number.</li><li>Your orders, cart, wishlist, reviews and messages to us.</li><li>Your email address, if you sign up for shop news. To stop receiving it, contact us.</li></ul>
+<h2>Payments</h2><p>Razorpay handles online payments. We send it your name, email address, mobile number and the order amount, and we store the payment number it returns. We do not store card or bank details.</p>
+<h2>Cookies</h2><p>We use cookies to keep you logged in and to protect forms. Razorpay may set its own on the payment page.</p>
+<h2>Your choices</h2><p>You can change your details in <a href="{% url 'shop:account' %}">your account</a>. To have your data removed, <a href="{% url 'shop:contact' %}">contact us</a>.</p>
+</div>
+{% endblock %}

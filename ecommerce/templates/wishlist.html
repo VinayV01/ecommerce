@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Wishlist | My Shop{% endblock %}
+{% block content %}
+<h1>Your wishlist</h1>
+{% if pro %}
+<div class="grid">{% for i in pro %}{% include 'includes/product_card.html' %}{% endfor %}</div>
+{% else %}
+<div class="empty"><p>Nothing saved yet. Tap the heart on a product to keep it here.</p>
+  <a class="btn" href="{% url 'shop:all' %}">Find something</a></div>
+{% endif %}
+{% endblock %}

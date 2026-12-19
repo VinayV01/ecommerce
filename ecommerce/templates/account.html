@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Your account | My Shop{% endblock %}
+{% block content %}
+<div class="form-page">
+  <h1>Your account</h1>
+  <p class="lead muted">Username: {{ user.username }}</p>
+  <form class="form" method="post">
+    {% csrf_token %}
+    {% include 'includes/fields.html' with form=user_form %}
+    <h2>Delivery details</h2>
+    <p class="muted">We fill these in for you at checkout.</p>
+    {% include 'includes/fields.html' with form=profile_form %}
+    <button class="btn wide">Save details</button>
+  </form>
+  <p class="form-foot"><a href="{% url 'shop:password' %}">Change password</a></p>
+</div>
+{% endblock %}

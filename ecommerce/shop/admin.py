@@ -1,7 +1,5 @@
 from django.contrib import admin
-from shop.models import Category,Product
 
-# Register your models here.
+from shop.models import Category, ContactMessage, Product, Profile, Review, Subscriber, Wish
 
-admin.site.register(Category)
-admin.site.register(Product)
+admin.site.register([Category, Product, Profile, Review, Wish, ContactMessage, Subscriber])

@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="{% url 'shop:categories' %}">My Shop</a>
+        <form class="news" method="post" action="{% url 'shop:subscribe' %}">{% csrf_token %}
+          <input type="hidden" name="next" value="{% if request.method == 'GET' %}{{ request.get_full_path }}{% endif %}">
+          <label for="news-email">Get shop news by email</label>
+          <div><input id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+          <button>Sign up</button></div>
+        </form>
+      </div>
+      <nav aria-labelledby="foot-shop"><h2 id="foot-shop">Shop</h2><ul>
+        <li><a href="{% url 'shop:all' %}">All products</a></li>
+        {% for i in links|slice:":4" %}<li><a href="{% url 'shop:products' i.id %}">{{ i.name }}</a></li>{% endfor %}</ul></nav>
+      <nav aria-labelledby="foot-account"><h2 id="foot-account">Account</h2><ul>
+        {% if user.is_authenticated %}
+        <li><a href="{% url 'shop:account' %}">Your account</a></li>
+        {% if user.is_superuser %}<li><a href="{% url 'shop:manage' %}">Manage shop</a></li>
+        {% else %}<li><a href="{% url 'cart:orderview' %}">Your orders</a></li>
+        <li><a href="{% url 'shop:wishlist' %}">Wishlist</a></li>{% endif %}
+        {% else %}
+        <li><a href="{% url 'shop:login' %}">Log in</a></li>
+        <li><a href="{% url 'shop:register' %}">Register</a></li>
+        {% endif %}</ul></nav>
+      <nav aria-labelledby="foot-help"><h2 id="foot-help">Help</h2><ul>
+        <li><a href="{% url 'shop:contact' %}">Contact us</a></li>
+        <li><a href="{% url 'shop:faq' %}">FAQ</a></li>
+        <li><a href="{% url 'shop:shipping' %}">Shipping and returns</a></li>
+        <li><a href="{% url 'shop:about' %}">About</a></li></ul></nav>
+    </div>
+    <div class="foot-bar">
+      <p>© {% now "Y" %} My Shop</p>
+      <a href="{% url 'shop:privacy' %}">Privacy</a>
+      <p class="pay">UPI, cards, net banking{% if cod_enabled %}, cash on delivery{% endif %}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,9 @@
+{% extends 'order_base.html' %}
+{% block nav %}{% include 'manage/nav.html' with here='orders' %}{% endblock %}
+{% block refund %}The customer paid online. Refund payment {{ order.payment.razorpay_payment_id }} from your Razorpay dashboard.{% endblock %}
+{% block actions %}
+{% for value, label in order.next_statuses %}
+<form method="post"{% if value == 'cancelled' %} data-confirm="Cancel this order and return its items to stock?"{% endif %}>{% csrf_token %}
+  <button class="btn wide{% if value == 'cancelled' %} quiet{% endif %}" name="status" value="{{ value }}">{% if value == 'cancelled' %}Cancel order{% else %}Mark as {{ label|lower }}{% endif %}</button></form>
+{% endfor %}
+{% endblock %}

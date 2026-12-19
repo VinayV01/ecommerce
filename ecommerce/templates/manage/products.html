@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load shop_extras %}
+{% block title %}Products | My Shop{% endblock %}
+{% block content %}
+{% include 'manage/nav.html' with here='products' %}
+<div class="page-head"><h1>Products</h1><a class="btn" href="{% url 'shop:addproducts' %}">Add product</a></div>
+<form class="filters"><label>Name or category <input type="text" name="find" value="{{ find }}" style="width:14rem"></label><button class="btn quiet small">Find</button></form>
+{% if page %}
+<div class="table-wrap"><table>
+  <thead><tr><th><span class="sr-only">Image</span></th><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>In shop</th><th><span class="sr-only">Actions</span></th></tr></thead>
+  <tbody>{% for p in page %}<tr>
+    <td><img src="{{ p.image.url }}" alt=""></td>
+    <td><a class="line-name" href="{% url 'shop:detail' p.id %}">{{ p.name|capfirst }}</a></td><td>{{ p.category.name }}</td>
+    <td class="num">{{ p.price|inr }}</td><td class="num">{{ p.stock }}</td><td>{{ p.available|yesno:"Shown,Hidden" }}</td>
+    <td class="num"><a href="{% url 'shop:product_edit' p.id %}">Edit<span class="sr-only"> {{ p.name }}</span></a></td></tr>{% endfor %}</tbody>
+</table></div>
+{% include 'includes/pages.html' %}
+{% else %}<p class="lead">No products found.</p>{% endif %}
+{% endblock %}

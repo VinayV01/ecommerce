@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Messages | My Shop{% endblock %}
+{% block content %}
+{% include 'manage/nav.html' with here='messages' %}
+<h1>Messages</h1>
+{% for m in page %}
+<article class="review{% if forloop.first %} lead{% endif %}">
+  <p><strong>{{ m.name }}</strong> <a href="mailto:{{ m.email }}">{{ m.email }}</a> <span class="muted">{{ m.created|date:"j M Y, H:i" }}</span></p>
+  <p>{{ m.message|linebreaksbr }}</p>
+  <form method="post">{% csrf_token %}<button class="link-btn" name="id" value="{{ m.id }}">{% if m.handled %}Reopen{% else %}Mark as answered{% endif %}</button></form>
+</article>
+{% empty %}<p class="lead">No messages.</p>{% endfor %}
+{% include 'includes/pages.html' %}
+{% endblock %}

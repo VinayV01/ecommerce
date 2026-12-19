@@ -1,9 +1,19 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load shop_extras %}
+{% block title %}Order status | My Shop{% endblock %}
 {% block content %}
-
-<div class="container mt-3 text-light">
-<h2 class="text-center">Payment Successful</h2>
+<div class="form-page">
+  {% if order.placed %}
+  <h1>Order placed</h1>
+  <p class="lead">{% if order.paid %}Thank you. We have received your payment.{% else %}Thank you. Please keep {{ order.total|inr }} ready to pay on delivery.{% endif %}</p>
+  {% else %}
+  <h1>Payment not confirmed</h1>
+  <p class="lead">We could not confirm this payment, so the order has not been placed. If money left your account, keep order number {{ order.id }} and <a href="{% url 'shop:contact' %}">contact us</a> before paying again.</p>
+  {% endif %}
+  <div class="summary">{% include 'includes/summary.html' with lines=order.lines total=order.total %}</div>
+  <p class="form-foot">
+  {% if order.placed %}<a class="btn" href="{% url 'cart:order' order.id %}">See your order</a>
+  {% elif order.payment %}<a class="btn" href="{% url 'cart:payment' order.id %}">Back to payment</a>{% endif %}
+  </p>
 </div>
-
 {% endblock %}

@@ -1,166 +1,57 @@
 {% extends 'base.html' %}
-
-{% load static %}
-
+{% load shop_extras %}
+{% block title %}{{ pro.name|capfirst }} | My Shop{% endblock %}
 {% block content %}
-
-<!-- <<<<<<<<<<<<<<<<<<<< Single Product Details Area Start >>>>>>>>>>>>>>>>>>>>>>>>> -->
-        <section class="single_product_details_area section_padding_0_100">
-            <div class="container">
-                <div class="row">
-
-                    <div class="col-12 col-md-6">
-                        <div class="single_product_thumb">
-                            <div id="product_details_slider" class="carousel slide" data-ride="carousel">
-
-                                <ol class="carousel-indicators">
-                                    <li class="active" data-target="#product_details_slider" data-slide-to="0" style="background-image: url(img/product-img/product-9.jpg);">
-                                    </li>
-                                    <li data-target="#product_details_slider" data-slide-to="1" style="background-image: url(img/product-img/product-2.jpg);">
-                                    </li>
-                                    <li data-target="#product_details_slider" data-slide-to="2" style="background-image: url(img/product-img/product-3.jpg);">
-                                    </li>
-                                    <li data-target="#product_details_slider" data-slide-to="3" style="background-image: url(img/product-img/product-4.jpg);">
-                                    </li>
-                                </ol>
-
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <a class="gallery_img" href="img/product-img/product-9.jpg">
-                                        <img class="d-block w-100" src="{{pro.image.url}}" alt="First slide">
-                                    </a>
-                                    </div>
-<!--                                    <div class="carousel-item">-->
-<!--                                        <a class="gallery_img" href="img/product-img/product-2.jpg">-->
-<!--                                        <img class="d-block w-100" src="img/product-img/product-2.jpg" alt="Second slide">-->
-<!--                                    </a>-->
-<!--                                    </div>-->
-<!--                                    <div class="carousel-item">-->
-<!--                                        <a class="gallery_img" href="img/product-img/product-3.jpg">-->
-<!--                                        <img class="d-block w-100" src="img/product-img/product-3.jpg" alt="Third slide">-->
-<!--                                    </a>-->
-<!--                                    </div>-->
-<!--                                    <div class="carousel-item">-->
-<!--                                        <a class="gallery_img" href="img/product-img/product-4.jpg">-->
-<!--                                        <img class="d-block w-100" src="img/product-img/product-4.jpg" alt="Fourth slide">-->
-<!--                                    </a>-->
-<!--                                    </div>-->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-6">
-                        <div class="single_product_desc">
-
-                            <h4 class="title"><a href="#">{{pro.name}}</a></h4>
-
-                            <h4 class="price">{{pro.price}}</h4>
-                            <p>{{pro.stock}}</p>
-
-<!--                            <p class="available">Available: <span class="text-muted">In Stock</span></p>-->
-
-<!--                            <div class="single_product_ratings mb-15">-->
-<!--                                <i class="fa fa-star" aria-hidden="true"></i>-->
-<!--                                <i class="fa fa-star" aria-hidden="true"></i>-->
-<!--                                <i class="fa fa-star" aria-hidden="true"></i>-->
-<!--                                <i class="fa fa-star" aria-hidden="true"></i>-->
-<!--                                <i class="fa fa-star-o" aria-hidden="true"></i>-->
-<!--                            </div>-->
-
-
-
-<!--                            <div class="widget size mb-50">-->
-<!--                                <h6 class="widget-title">Size</h6>-->
-<!--                                <div class="widget-desc">-->
-<!--                                    <ul>-->
-<!--                                        <li><a href="#">32</a></li>-->
-<!--                                        <li><a href="#">34</a></li>-->
-<!--                                        <li><a href="#">36</a></li>-->
-<!--                                        <li><a href="#">38</a></li>-->
-<!--                                        <li><a href="#">40</a></li>-->
-<!--                                        <li><a href="#">42</a></li>-->
-<!--                                    </ul>-->
-<!--                                </div>-->
-<!--                            </div>-->
-                            {% if user.is_superuser %}
-
-                                {% if pro.stock > 0 %}
-                                <p>Product in Stock</p>
-
-                            <!-- Add to Cart Form -->
-                                <a href="{% url 'shop:addstock' pro.id %}" class="btn cart-submit"
-                                style="background-color: #ff084e; color: white; padding: 10px 20px; text-align: center; display: inline-block;">Add Stock</a>
-
-                                {% else %}
-
-                                <p>Product Out of Stock</p>
-                                <a href="{% url 'shop:addstock' pro.id %}" class="btn cart-submit"
-                                style="background-color: #ff084e; color: white; padding: 10px 20px; text-align: center; display: inline-block;">Add Stock</a>
-
-                                {% endif %}
-
-                            {% else %}
-                                {% if pro.stock > 0 %}
-                                <a href="{% url 'cart:addtocart' pro.id %}" class="btn cart-submit"
-                                style="background-color: #ff084e; color: white; padding: 10px 20px; text-align: center; display: inline-block;">Add To Cart</a>
-
-
-
-                                {% else %}
-                                <p>Product Out of Stock</p>
-                                {% endif %}
-
-                            {% endif %}
-
-
-                            <div id="accordion" role="tablist">
-                                <div class="card">
-                                    <div class="card-header" role="tab" id="headingOne">
-                                        <h6 class="mb-0">
-                                            <a data-toggle="collapse" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">Description</a>
-                                        </h6>
-                                    </div>
-
-                                    <div id="collapseOne" class="collapse show" role="tabpanel" aria-labelledby="headingOne" data-parent="#accordion">
-                                        <div class="card-body">
-                                            <p>{{pro.desc}}</p>
-                                        </div>
-                                    </div>
-                                </div>
-<!--                                <div class="card">-->
-<!--                                    <div class="card-header" role="tab" id="headingTwo">-->
-<!--                                        <h6 class="mb-0">-->
-<!--                                            <a class="collapsed" data-toggle="collapse" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">Cart Details</a>-->
-<!--                                        </h6>-->
-<!--                                    </div>-->
-<!--                                    <div id="collapseTwo" class="collapse" role="tabpanel" aria-labelledby="headingTwo" data-parent="#accordion">-->
-<!--                                        <div class="card-body">-->
-<!--                                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Explicabo quis in veritatis officia inventore, tempore provident dignissimos nemo, nulla quaerat. Quibusdam non, eos, voluptatem reprehenderit hic nam! Laboriosam, sapiente! Praesentium.</p>-->
-<!--                                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia magnam laborum eaque.</p>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                                <div class="card">-->
-<!--                                    <div class="card-header" role="tab" id="headingThree">-->
-<!--                                        <h6 class="mb-0">-->
-<!--                                            <a class="collapsed" data-toggle="collapse" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">shipping &amp; Returns</a>-->
-<!--                                        </h6>-->
-<!--                                    </div>-->
-<!--                                    <div id="collapseThree" class="collapse" role="tabpanel" aria-labelledby="headingThree" data-parent="#accordion">-->
-<!--                                        <div class="card-body">-->
-<!--                                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Esse quo sint repudiandae suscipit ab soluta delectus voluptate, vero vitae, tempore maxime rerum iste dolorem mollitia perferendis distinctio. Quibusdam laboriosam rerum distinctio. Repudiandae fugit odit, sequi id!</p>-->
-<!--                                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Beatae qui maxime consequatur laudantium temporibus ad et. A optio inventore deleniti ipsa.</p>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- <<<<<<<<<<<<<<<<<<<< Single Product Details Area End >>>>>>>>>>>>>>>>>>>>>>>>> -->
-
+<p class="crumbs"><a href="{% url 'shop:all' %}">All products</a> / <a href="{% url 'shop:products' pro.category_id %}">{{ pro.category.name }}</a></p>
+<div class="detail">
+  <div class="detail-img card"><img src="{{ pro.image.url }}" alt="{{ pro.name|capfirst }}">{% include 'includes/wish.html' with i=pro %}</div>
+  <div class="detail-info">
+    <h1>{{ pro.name|capfirst }}</h1>
+    {% include 'includes/rating.html' with rating=pro.rating count=pro.rating_count %}
+    <p class="price">{{ pro.price|inr }}</p>
+    {% if not pro.available %}<p class="stock out">No longer on sale</p>
+    {% elif not pro.in_stock %}<p class="stock out">Out of stock</p>
+    {% elif pro.stock <= 5 %}<p class="stock">Only {{ pro.stock }} left</p>
+    {% else %}<p class="stock">In stock</p>{% endif %}
+    {% if user.is_superuser %}
+      <p>{{ pro.stock }} unit{{ pro.stock|pluralize }} in stock</p>
+      <div class="btns"><a class="btn" href="{% url 'shop:product_edit' pro.id %}">Edit product</a>
+      <a class="btn quiet" href="{% url 'shop:addstock' pro.id %}">Update stock</a></div>
+    {% elif pro.in_stock %}
+      {% if user.is_authenticated %}
+      <form class="buy" method="post" action="{% url 'cart:addtocart' pro.id %}">{% csrf_token %}
+        <select name="quantity" aria-label="Quantity">{% for n in pro.stock|up_to:10 %}<option>{{ n }}</option>{% endfor %}</select>
+        <button class="btn">Add to cart</button></form>
+      {% else %}
+      <a class="btn" href="{% url 'shop:login' %}?next={{ request.path|urlencode }}">Log in to buy</a>
+      {% endif %}
+    {% endif %}
+    <div class="desc">{{ pro.desc|linebreaks }}</div>
+  </div>
+</div>
+<section class="section" id="reviews">
+  <h2>Reviews</h2>
+  <div class="reviews">
+    <div>
+      {% for r in reviews %}
+      <article class="review">
+        <p class="rating"><span class="star" aria-hidden="true">★</span><strong>{{ r.rating }} out of 5</strong></p>
+        {% if r.text %}<p>{{ r.text|linebreaksbr }}</p>{% endif %}
+        <p class="muted">{{ r.user.first_name|default:"Customer" }}, {{ r.created|date:"j M Y" }}</p>
+      </article>
+      {% empty %}<p class="muted">No reviews yet.</p>{% endfor %}
+    </div>
+    {% if form %}
+    <form class="form" method="post" action="{% url 'shop:review' pro.id %}">{% csrf_token %}
+      {% include 'includes/fields.html' %}
+      <button class="btn quiet">Post review</button></form>
+    {% else %}<p class="note">You can review this product once it has been delivered to you.</p>{% endif %}
+  </div>
+</section>
+{% if related %}
+<section class="section">
+  <h2>You may also like</h2>
+  <div class="grid">{% for i in related %}{% include 'includes/product_card.html' %}{% endfor %}</div>
+</section>
+{% endif %}
 {% endblock %}
